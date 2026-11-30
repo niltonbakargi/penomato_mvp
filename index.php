@@ -182,44 +182,55 @@ $url_painel = ($tipo === 'gestor')
         }
 
         /* ── ACTION CARDS ── */
-        .cards-acoes { display: flex; flex-direction: column; gap: 10px; margin-bottom: 8px; }
+        .cards-acoes { display: flex; flex-direction: column; gap: 14px; margin-bottom: 8px; }
         .card-acao {
-            background: white; border-radius: 14px;
+            background: white; border-radius: 20px;
             border: 2px solid transparent;
-            box-shadow: 0 2px 12px rgba(0,0,0,.08);
-            padding: 24px 28px;
-            display: flex; align-items: center; gap: 24px;
+            box-shadow: 0 2px 16px rgba(0,0,0,.09);
+            padding: 40px 32px;
+            display: flex; flex-direction: column; align-items: center;
+            text-align: center; gap: 0;
             text-decoration: none; color: inherit;
-            transition: border-color .2s, box-shadow .2s, transform .2s;
+            transition: border-color .2s, box-shadow .25s, transform .25s;
             -webkit-tap-highlight-color: transparent;
         }
         .card-acao:hover {
             border-color: var(--cor-primaria);
-            box-shadow: 0 6px 24px rgba(11,94,66,.15);
-            transform: translateY(-2px);
+            box-shadow: 0 10px 32px rgba(11,94,66,.15);
+            transform: translateY(-4px);
             color: inherit;
         }
         .card-acao-icon {
-            width: 56px; height: 56px; border-radius: 14px; flex-shrink: 0;
+            width: 72px; height: 72px; border-radius: 50%; flex-shrink: 0;
             display: flex; align-items: center; justify-content: center;
-            font-size: 1.5rem;
+            font-size: 2rem; margin-bottom: 18px;
         }
-        .card-acao-icon.verde   { background: #dcfce7; color: #15803d; }
-        .card-acao-icon.teal    { background: #ccfbf1; color: #0f766e; }
+        .card-acao-icon.verde     { background: #dcfce7; color: #15803d; }
+        .card-acao-icon.teal      { background: #ccfbf1; color: #0f766e; }
         .card-acao-icon.esmeralda { background: #d1fae5; color: #065f46; }
-        .card-acao-corpo { flex: 1; min-width: 0; }
         .card-acao-titulo {
             font-family: 'Playfair Display', serif;
-            font-size: 1.15rem; font-weight: 700; color: #1a2634; margin-bottom: 4px;
+            font-size: 1.5rem; font-weight: 800; color: #1a2634; margin-bottom: 10px;
         }
         .card-acao-desc {
-            font-size: .88rem; color: #64748b; line-height: 1.5;
+            font-size: .95rem; color: #4b5563; line-height: 1.6;
+            max-width: 460px; margin-bottom: 24px;
         }
-        .card-acao-seta {
-            font-size: 1.1rem; color: #c8b48a; flex-shrink: 0;
-            transition: transform .2s, color .2s;
+        .card-acao-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--cor-primaria); color: white;
+            padding: 12px 36px; border-radius: 50px;
+            font-weight: 700; font-size: .95rem;
+            transition: background .2s, box-shadow .2s;
         }
-        .card-acao:hover .card-acao-seta { transform: translateX(4px); color: var(--cor-primaria); }
+        .card-acao:hover .card-acao-btn {
+            background: var(--cor-primaria-hover);
+            box-shadow: 0 8px 20px rgba(11,94,66,.3);
+        }
+        .card-acao-btn.teal     { background: #0f766e; }
+        .card-acao:hover .card-acao-btn.teal { background: #0d6460; box-shadow: 0 8px 20px rgba(15,118,110,.3); }
+        .card-acao-btn.esmeralda { background: #065f46; }
+        .card-acao:hover .card-acao-btn.esmeralda { background: #064e3b; box-shadow: 0 8px 20px rgba(6,95,70,.3); }
 
         /* ── AUTH ── */
         .auth-box {
@@ -296,9 +307,11 @@ $url_painel = ($tipo === 'gestor')
             .hero-titulo { font-size: 2.2rem; }
             .hero-subtitulo { font-size: .95rem; }
             .hero-icon { width: 76px; height: 76px; font-size: 2.2rem; }
-            .card-acao { padding: 18px 16px; gap: 14px; }
-            .card-acao-icon { width: 46px; height: 46px; font-size: 1.2rem; border-radius: 10px; }
-            .card-acao-titulo { font-size: 1rem; }
+            .card-acao { padding: 28px 20px 24px; }
+            .card-acao-icon { width: 56px; height: 56px; font-size: 1.5rem; margin-bottom: 12px; }
+            .card-acao-titulo { font-size: 1.25rem; }
+            .card-acao-desc { font-size: .88rem; margin-bottom: 18px; }
+            .card-acao-btn { padding: 10px 28px; font-size: .88rem; }
             .auth-box { padding: 20px 16px; }
             .btn-auth { min-width: 120px; font-size: .85rem; padding: 10px 14px; }
         }
@@ -404,29 +417,23 @@ $url_painel = ($tipo === 'gestor')
 
         <a href="<?= APP_BASE ?>/src/Views/publico/busca_caracteristicas.php" class="card-acao">
             <div class="card-acao-icon verde"><i class="fas fa-search"></i></div>
-            <div class="card-acao-corpo">
-                <div class="card-acao-titulo">Pesquisar espécies</div>
-                <div class="card-acao-desc">Busque por características morfológicas, nome científico ou nome popular</div>
-            </div>
-            <i class="fas fa-chevron-right card-acao-seta"></i>
+            <div class="card-acao-titulo">Pesquisar espécies</div>
+            <div class="card-acao-desc">Busque por características morfológicas, nome científico ou nome popular</div>
+            <span class="card-acao-btn"><i class="fas fa-search"></i> Acessar busca</span>
         </a>
 
         <a href="<?= APP_BASE ?>/src/Views/matrizes/index.php" class="card-acao">
             <div class="card-acao-icon teal"><i class="fas fa-tree"></i></div>
-            <div class="card-acao-corpo">
-                <div class="card-acao-titulo">Banco de matrizes</div>
-                <div class="card-acao-desc">Mapeie e encontre árvores nativas do Cerrado para coleta de sementes e material propagativo</div>
-            </div>
-            <i class="fas fa-chevron-right card-acao-seta"></i>
+            <div class="card-acao-titulo">Banco de matrizes</div>
+            <div class="card-acao-desc">Mapeie e encontre árvores nativas do Cerrado para coleta de sementes e material propagativo</div>
+            <span class="card-acao-btn teal"><i class="fas fa-map-marked-alt"></i> Acessar mapa</span>
         </a>
 
         <a href="<?= APP_BASE ?>/src/Views/publico/flora_cerrado.php" class="card-acao">
             <div class="card-acao-icon esmeralda"><i class="fas fa-database"></i></div>
-            <div class="card-acao-corpo">
-                <div class="card-acao-titulo">Flora do Cerrado</div>
-                <div class="card-acao-desc">+14.000 espécies nativas com dados taxonômicos oficiais da base REFLORA — Jardim Botânico do Rio de Janeiro</div>
-            </div>
-            <i class="fas fa-chevron-right card-acao-seta"></i>
+            <div class="card-acao-titulo">Flora do Cerrado</div>
+            <div class="card-acao-desc">+14.000 espécies nativas com dados taxonômicos oficiais da base REFLORA — Jardim Botânico do Rio de Janeiro</div>
+            <span class="card-acao-btn esmeralda"><i class="fas fa-leaf"></i> Explorar flora</span>
         </a>
 
     </div>
