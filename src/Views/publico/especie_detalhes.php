@@ -585,11 +585,16 @@ $j_exemplares = json_encode($exemplares, JSON_UNESCAPED_UNICODE);
             background: rgba(0,0,0,.93); z-index: 9999;
             align-items: center; justify-content: center;
             flex-direction: column; padding: 20px;
+            overflow: hidden;
         }
         .lightbox.ativo { display: flex; }
         .lightbox img {
             max-width: 92vw; max-height: 84vh;
             object-fit: contain; border-radius: 6px;
+            transform-origin: center center;
+            will-change: transform;
+            user-select: none;
+            cursor: zoom-in;
         }
         .lightbox-credito {
             color: #cbd5e1; font-size: .78rem;
@@ -1820,6 +1825,7 @@ foreach ($especies as $esp):
 
 <script>
 function abrirLightbox(url, credito, fonteUrl) {
+    if (window.resetZoomLightbox) window.resetZoomLightbox();
     document.getElementById('lightbox-img').src = url;
     var lc = document.getElementById('lightbox-credito');
     if (fonteUrl) {
@@ -1837,10 +1843,95 @@ function fecharLightbox(e) {
     document.getElementById('lightbox').classList.remove('ativo');
     document.getElementById('lightbox-img').src = '';
     document.body.style.overflow = '';
+    if (window.resetZoomLightbox) window.resetZoomLightbox();
 }
 document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') fecharLightbox(null);
 });
+
+// ── ZOOM / PAN / PINCH ──────────────────────────────────────
+(function () {
+    var lb  = document.getElementById('lightbox');
+    var img = document.getElementById('lightbox-img');
+    var scale = 1, px = 0, py = 0;
+    var dragging = false, ds = {x:0,y:0}, ps = {x:0,y:0};
+    var pinchD = 0;
+
+    function apply() {
+        img.style.transform = 'translate(' + px + 'px,' + py + 'px) scale(' + scale + ')';
+        img.style.cursor = scale > 1 ? (dragging ? 'grabbing' : 'grab') : 'zoom-in';
+    }
+
+    window.resetZoomLightbox = function () { scale = 1; px = 0; py = 0; apply(); };
+
+    function centerOf() {
+        var r = lb.getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    }
+
+    function zoomAround(cx, cy, factor) {
+        var ns = Math.min(Math.max(scale * factor, 1), 10);
+        var c  = centerOf();
+        var mx = cx - c.x, my = cy - c.y;
+        px = mx - (mx - px) * (ns / scale);
+        py = my - (my - py) * (ns / scale);
+        scale = ns;
+        if (scale === 1) { px = 0; py = 0; }
+        apply();
+    }
+
+    // Scroll do mouse → zoom
+    lb.addEventListener('wheel', function (e) {
+        if (!lb.classList.contains('ativo')) return;
+        e.preventDefault();
+        zoomAround(e.clientX, e.clientY, e.deltaY < 0 ? 1.15 : 1 / 1.15);
+    }, { passive: false });
+
+    // Duplo clique → zoom 2.5× / reset
+    img.addEventListener('dblclick', function (e) {
+        e.stopPropagation();
+        if (scale > 1) { window.resetZoomLightbox(); }
+        else { zoomAround(e.clientX, e.clientY, 2.5); }
+    });
+
+    // Arrastar para fazer pan
+    img.addEventListener('pointerdown', function (e) {
+        if (scale <= 1) return;
+        e.stopPropagation();
+        dragging = true;
+        ds = { x: e.clientX, y: e.clientY };
+        ps = { x: px, y: py };
+        img.setPointerCapture(e.pointerId);
+        apply();
+    });
+    img.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        px = ps.x + (e.clientX - ds.x);
+        py = ps.y + (e.clientY - ds.y);
+        apply();
+    });
+    img.addEventListener('pointerup', function () { dragging = false; apply(); });
+
+    // Impede que o clique na imagem feche o lightbox quando ampliado
+    img.addEventListener('click', function (e) { if (scale > 1) e.stopPropagation(); });
+
+    // Touch pinch (mobile)
+    lb.addEventListener('touchstart', function (e) {
+        if (e.touches.length === 2)
+            pinchD = Math.hypot(e.touches[0].clientX - e.touches[1].clientX,
+                                e.touches[0].clientY - e.touches[1].clientY);
+    }, { passive: true });
+    lb.addEventListener('touchmove', function (e) {
+        if (e.touches.length !== 2) return;
+        e.preventDefault();
+        var d  = Math.hypot(e.touches[0].clientX - e.touches[1].clientX,
+                            e.touches[0].clientY - e.touches[1].clientY);
+        var cx = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+        var cy = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+        zoomAround(cx, cy, d / pinchD);
+        pinchD = d;
+    }, { passive: false });
+})();
 
 function falarNome(btn) {
     if (!window.speechSynthesis) return;
