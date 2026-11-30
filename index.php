@@ -447,6 +447,9 @@ $url_painel = ($tipo === 'gestor')
     </style>
 </head>
 <body>
+<div style="background:#f59e0b;color:#000;text-align:center;padding:8px;font-size:.85rem;font-weight:600;letter-spacing:.03em;">
+    🚧 MODO TESTE — alterações em produção ativas
+</div>
 <div class="container py-4">
     <div class="row justify-content-center">
         <div class="col-md-10 col-lg-8">
