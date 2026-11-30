@@ -586,6 +586,7 @@ $j_exemplares = json_encode($exemplares, JSON_UNESCAPED_UNICODE);
             align-items: center; justify-content: center;
             flex-direction: column; padding: 20px;
             overflow: hidden;
+            touch-action: none;
         }
         .lightbox.ativo { display: flex; }
         .lightbox img {
@@ -1854,12 +1855,14 @@ document.addEventListener('keydown', function(e) {
     var lb  = document.getElementById('lightbox');
     var img = document.getElementById('lightbox-img');
     var scale = 1, px = 0, py = 0;
-    var dragging = false, ds = {x:0,y:0}, ps = {x:0,y:0};
-    var pinchD = 0;
+    var pinchD = 0, pinching = false;
+    var dragActive = false, ds = {x:0,y:0}, ps = {x:0,y:0};
+    // double-tap detection
+    var lastTap = 0;
 
     function apply() {
         img.style.transform = 'translate(' + px + 'px,' + py + 'px) scale(' + scale + ')';
-        img.style.cursor = scale > 1 ? (dragging ? 'grabbing' : 'grab') : 'zoom-in';
+        img.style.cursor = scale > 1 ? 'grab' : 'zoom-in';
     }
 
     window.resetZoomLightbox = function () { scale = 1; px = 0; py = 0; apply(); };
@@ -1876,61 +1879,87 @@ document.addEventListener('keydown', function(e) {
         px = mx - (mx - px) * (ns / scale);
         py = my - (my - py) * (ns / scale);
         scale = ns;
-        if (scale === 1) { px = 0; py = 0; }
+        if (scale <= 1) { scale = 1; px = 0; py = 0; }
         apply();
     }
 
-    // Scroll do mouse → zoom
+    // ── DESKTOP: scroll do mouse ──
     lb.addEventListener('wheel', function (e) {
         if (!lb.classList.contains('ativo')) return;
         e.preventDefault();
         zoomAround(e.clientX, e.clientY, e.deltaY < 0 ? 1.15 : 1 / 1.15);
     }, { passive: false });
 
-    // Duplo clique → zoom 2.5× / reset
+    // ── DESKTOP: duplo clique ──
     img.addEventListener('dblclick', function (e) {
         e.stopPropagation();
-        if (scale > 1) { window.resetZoomLightbox(); }
-        else { zoomAround(e.clientX, e.clientY, 2.5); }
+        if (scale > 1) window.resetZoomLightbox();
+        else zoomAround(e.clientX, e.clientY, 2.5);
     });
 
-    // Arrastar para fazer pan
-    img.addEventListener('pointerdown', function (e) {
-        if (scale <= 1) return;
-        e.stopPropagation();
-        dragging = true;
-        ds = { x: e.clientX, y: e.clientY };
-        ps = { x: px, y: py };
-        img.setPointerCapture(e.pointerId);
-        apply();
-    });
-    img.addEventListener('pointermove', function (e) {
-        if (!dragging) return;
-        px = ps.x + (e.clientX - ds.x);
-        py = ps.y + (e.clientY - ds.y);
-        apply();
-    });
-    img.addEventListener('pointerup', function () { dragging = false; apply(); });
-
-    // Impede que o clique na imagem feche o lightbox quando ampliado
-    img.addEventListener('click', function (e) { if (scale > 1) e.stopPropagation(); });
-
-    // Touch pinch (mobile)
+    // ── MOBILE: touch ──
     lb.addEventListener('touchstart', function (e) {
-        if (e.touches.length === 2)
-            pinchD = Math.hypot(e.touches[0].clientX - e.touches[1].clientX,
-                                e.touches[0].clientY - e.touches[1].clientY);
-    }, { passive: true });
-    lb.addEventListener('touchmove', function (e) {
-        if (e.touches.length !== 2) return;
-        e.preventDefault();
-        var d  = Math.hypot(e.touches[0].clientX - e.touches[1].clientX,
-                            e.touches[0].clientY - e.touches[1].clientY);
-        var cx = (e.touches[0].clientX + e.touches[1].clientX) / 2;
-        var cy = (e.touches[0].clientY + e.touches[1].clientY) / 2;
-        zoomAround(cx, cy, d / pinchD);
-        pinchD = d;
+        if (!lb.classList.contains('ativo')) return;
+        if (e.touches.length === 2) {
+            // início do pinch
+            pinching = true;
+            dragActive = false;
+            pinchD = Math.hypot(
+                e.touches[0].clientX - e.touches[1].clientX,
+                e.touches[0].clientY - e.touches[1].clientY
+            );
+            e.preventDefault();
+        } else if (e.touches.length === 1) {
+            pinching = false;
+            // double-tap
+            var now = Date.now();
+            if (now - lastTap < 300) {
+                e.preventDefault();
+                var t = e.touches[0];
+                if (scale > 1) window.resetZoomLightbox();
+                else zoomAround(t.clientX, t.clientY, 2.5);
+                lastTap = 0;
+            } else {
+                lastTap = now;
+                // início de drag
+                if (scale > 1) {
+                    dragActive = true;
+                    ds = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+                    ps = { x: px, y: py };
+                    e.preventDefault();
+                }
+            }
+        }
     }, { passive: false });
+
+    lb.addEventListener('touchmove', function (e) {
+        if (!lb.classList.contains('ativo')) return;
+        e.preventDefault();
+        if (e.touches.length === 2 && pinching) {
+            // pinch zoom
+            var d  = Math.hypot(
+                e.touches[0].clientX - e.touches[1].clientX,
+                e.touches[0].clientY - e.touches[1].clientY
+            );
+            var cx = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+            var cy = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+            if (pinchD > 0) zoomAround(cx, cy, d / pinchD);
+            pinchD = d;
+        } else if (e.touches.length === 1 && dragActive) {
+            // pan com um dedo
+            px = ps.x + (e.touches[0].clientX - ds.x);
+            py = ps.y + (e.touches[0].clientY - ds.y);
+            apply();
+        }
+    }, { passive: false });
+
+    lb.addEventListener('touchend', function (e) {
+        if (e.touches.length < 2) pinching = false;
+        if (e.touches.length === 0) dragActive = false;
+    }, { passive: true });
+
+    // ── Impede fechar o lightbox ao clicar na imagem quando ampliado ──
+    img.addEventListener('click', function (e) { if (scale > 1) e.stopPropagation(); });
 })();
 
 function falarNome(btn) {
