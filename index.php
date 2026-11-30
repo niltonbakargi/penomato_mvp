@@ -72,604 +72,436 @@ $url_painel = ($tipo === 'gestor')
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Penomato - Plataforma Colaborativa de Espécies Florestais</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Penomato — Plataforma Colaborativa de Espécies Florestais</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha384-blOohCVdhjmtROpu8+CfTnUWham9nkX7P7OZQMst+RUnhtoY/9qemFAkIKOYxDI3" crossorigin="anonymous">
+    <link rel="stylesheet" href="<?= APP_BASE ?>/assets/css/estilo.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,400;1,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        * { box-sizing: border-box; }
         body {
-            background: linear-gradient(135deg, #0b5e42 0%, #1a7a5a 100%);
+            margin: 0; font-family: 'DM Sans', sans-serif;
+            background: #f5f0ea; color: #1a1a1a;
             min-height: 100vh;
-            display: flex;
-            align-items: center;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
-        .home-card {
-            background: white;
-            border-radius: 30px;
-            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
-            overflow: hidden;
-            animation: slideUp 0.6s ease-out;
-        }
-
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(40px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
-
-        .home-header {
-            background: #0b5e42;
-            color: white;
-            padding: 40px;
+        /* ── HERO ── */
+        .hero {
+            background: linear-gradient(160deg, #0b4d35 0%, #0b5e42 45%, #1a7a5a 100%);
+            padding: 56px 24px 48px;
             text-align: center;
+            position: relative;
+            overflow: hidden;
         }
-
-        .home-header .logo-icon {
-            font-size: 5rem;
-            background: rgba(255,255,255,0.2);
-            width: 120px;
-            height: 120px;
-            border-radius: 60px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 20px;
-            border: 4px solid white;
+        /* Padrão sutil de folhas no fundo */
+        .hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background-image: radial-gradient(circle at 20% 80%, rgba(255,255,255,.04) 0%, transparent 50%),
+                              radial-gradient(circle at 80% 20%, rgba(255,255,255,.04) 0%, transparent 50%);
+            pointer-events: none;
         }
-
-        .home-header h1 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 10px;
+        .hero-icon {
+            width: 96px; height: 96px; border-radius: 50%;
+            background: rgba(255,255,255,.15); border: 3px solid rgba(255,255,255,.35);
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 20px; font-size: 2.8rem; color: white;
         }
-
-        .home-header p {
-            font-size: 1.1rem;
-            opacity: 0.9;
-            max-width: 600px;
-            margin: 0 auto;
+        .hero-titulo {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem; font-weight: 800;
+            color: white; margin: 0 0 10px; line-height: 1.1;
         }
-
-        .badge-bioma {
-            margin-top: 12px;
-            font-size: 0.9rem;
-            background: rgba(255,255,255,0.15);
+        .hero-subtitulo {
+            font-size: 1.05rem; color: rgba(255,255,255,.8);
+            max-width: 540px; margin: 0 auto 16px; line-height: 1.6;
+        }
+        .hero-badge {
             display: inline-block;
-            padding: 5px 20px;
-            border-radius: 40px;
+            background: rgba(255,255,255,.15); color: rgba(255,255,255,.9);
+            border: 1px solid rgba(255,255,255,.25);
+            padding: 5px 20px; border-radius: 40px;
+            font-size: .82rem; font-weight: 600; letter-spacing: .04em;
         }
 
-        /* Grade de estatísticas */
-        .stats-grid {
+        /* ── STATS STRIP ── */
+        .stats-strip {
+            background: rgba(0,0,0,.18);
+            border-top: 1px solid rgba(255,255,255,.1);
+            margin-top: 36px; padding: 20px 24px 0;
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 0;
-            margin-top: 24px;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255,255,255,0.2);
             text-align: left;
         }
-
         .stat-col {
-            padding: 0 18px;
-            border-right: 1px solid rgba(255,255,255,0.18);
+            padding: 0 16px 20px;
+            border-right: 1px solid rgba(255,255,255,.12);
         }
         .stat-col:first-child { padding-left: 0; }
         .stat-col:last-child  { border-right: none; padding-right: 0; }
-
         .stat-col-title {
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            opacity: 0.6;
-            font-weight: 700;
-            margin-bottom: 8px;
+            font-size: .64rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: .14em; color: rgba(255,255,255,.5); margin-bottom: 8px;
         }
-
         .stat-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            gap: 8px;
-            padding: 3px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.07);
-            font-size: 0.82rem;
+            display: flex; justify-content: space-between; align-items: baseline; gap: 6px;
+            padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,.06);
+            font-size: .8rem;
         }
         .stat-row:last-child { border-bottom: none; }
-
-        .stat-row-label { opacity: 0.82; }
-
-        .stat-row-num {
-            font-weight: 700;
-            font-size: 0.92rem;
-            white-space: nowrap;
-        }
-
-        .stat-row.destaque .stat-row-label,
-        .stat-row.destaque .stat-row-num {
-            opacity: 1;
-            font-size: 0.88rem;
-        }
+        .stat-row-label { color: rgba(255,255,255,.72); }
+        .stat-row-num   { font-weight: 700; color: white; white-space: nowrap; }
         .stat-row.destaque .stat-row-num { font-size: 1rem; }
 
-        @media (max-width: 700px) {
-            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 16px 0; }
-            .stat-col { border-right: none; padding: 0 10px; }
-            .stat-col:nth-child(odd) { border-right: 1px solid rgba(255,255,255,0.18); }
+        @media (max-width: 680px) {
+            .stats-strip { grid-template-columns: repeat(2, 1fr); }
+            .stat-col { border-right: none; }
+            .stat-col:nth-child(odd) { border-right: 1px solid rgba(255,255,255,.12); }
         }
         @media (max-width: 400px) {
-            .stats-grid { grid-template-columns: 1fr; }
+            .stats-strip { grid-template-columns: 1fr; }
             .stat-col:nth-child(odd) { border-right: none; }
         }
 
-        .home-body {
-            padding: 50px 40px;
+        /* ── WRAPPER ── */
+        .wrapper {
+            max-width: 760px; margin: 0 auto;
+            padding: 40px 16px 64px;
+            display: flex; flex-direction: column; gap: 12px;
         }
 
-        /* Card de pesquisa */
-        .search-card {
-            background: #f8f9fa;
-            border-radius: 20px;
-            padding: 45px 30px;
-            text-align: center;
-            transition: all 0.3s;
+        /* ── SECTION LABEL ── */
+        .section-label {
+            font-size: .68rem; font-weight: 800; text-transform: uppercase;
+            letter-spacing: .16em; color: #a0876a;
+            margin-bottom: 4px; display: flex; align-items: center; gap: 8px;
+        }
+        .section-label::after {
+            content: ''; flex: 1; height: 1px; background: #d9d0c4;
+        }
+
+        /* ── ACTION CARDS ── */
+        .cards-acoes { display: flex; flex-direction: column; gap: 10px; margin-bottom: 8px; }
+        .card-acao {
+            background: white; border-radius: 14px;
             border: 2px solid transparent;
-            cursor: pointer;
-            margin-bottom: 40px;
-            text-decoration: none;
-            display: block;
+            box-shadow: 0 2px 12px rgba(0,0,0,.08);
+            padding: 24px 28px;
+            display: flex; align-items: center; gap: 24px;
+            text-decoration: none; color: inherit;
+            transition: border-color .2s, box-shadow .2s, transform .2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .card-acao:hover {
+            border-color: var(--cor-primaria);
+            box-shadow: 0 6px 24px rgba(11,94,66,.15);
+            transform: translateY(-2px);
             color: inherit;
         }
-
-        .search-card:hover {
-            transform: translateY(-5px);
-            border-color: #0b5e42;
-            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
-            color: inherit;
+        .card-acao-icon {
+            width: 56px; height: 56px; border-radius: 14px; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
         }
+        .card-acao-icon.verde   { background: #dcfce7; color: #15803d; }
+        .card-acao-icon.teal    { background: #ccfbf1; color: #0f766e; }
+        .card-acao-icon.esmeralda { background: #d1fae5; color: #065f46; }
+        .card-acao-corpo { flex: 1; min-width: 0; }
+        .card-acao-titulo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem; font-weight: 700; color: #1a2634; margin-bottom: 4px;
+        }
+        .card-acao-desc {
+            font-size: .88rem; color: #64748b; line-height: 1.5;
+        }
+        .card-acao-seta {
+            font-size: 1.1rem; color: #c8b48a; flex-shrink: 0;
+            transition: transform .2s, color .2s;
+        }
+        .card-acao:hover .card-acao-seta { transform: translateX(4px); color: var(--cor-primaria); }
 
-        .search-icon {
-            font-size: 4.5rem;
-            color: #0b5e42;
+        /* ── AUTH ── */
+        .auth-box {
+            background: white; border-radius: 14px;
+            box-shadow: 0 2px 12px rgba(0,0,0,.08);
+            padding: 28px 28px;
+            margin-top: 8px;
+        }
+        .auth-saudacao {
+            display: flex; align-items: center; gap: 10px;
+            background: #f0fdf4; border: 1px solid #bbf7d0;
+            border-radius: 10px; padding: 12px 16px;
             margin-bottom: 20px;
         }
-
-        .search-title {
-            font-size: 2rem;
-            font-weight: 700;
-            color: #1e293b;
-            margin-bottom: 12px;
+        .auth-saudacao-nome { font-weight: 700; color: #15803d; font-size: .95rem; }
+        .auth-saudacao-tipo {
+            font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+            background: #15803d; color: white; padding: 2px 10px; border-radius: 20px;
         }
-
-        .search-desc {
-            color: #4b5563;
-            margin-bottom: 25px;
-            font-size: 1.05rem;
-            max-width: 500px;
-            margin-left: auto;
-            margin-right: auto;
+        .auth-btns {
+            display: flex; gap: 10px; flex-wrap: wrap;
         }
-
-        .btn-search {
-            background: #0b5e42;
-            color: white;
-            border: none;
-            padding: 14px 50px;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 1.1rem;
-            display: inline-block;
-            transition: all 0.3s;
-        }
-
-        .search-card:hover .btn-search {
-            background: #0a4c35;
-            box-shadow: 0 10px 20px rgba(11,94,66,0.3);
-        }
-
-        .reflora-card {
-            background: #f0faf5;
-            border-color: #a7d7bf;
-            margin-top: -16px;
-        }
-
-        .reflora-card:hover {
-            border-color: #2d8f63;
-        }
-
-        .reflora-card .search-icon {
-            color: #2d8f63;
-        }
-
-        .btn-reflora {
-            background: #2d8f63;
-        }
-
-        .reflora-card:hover .btn-reflora {
-            background: #22704d;
-            box-shadow: 0 10px 20px rgba(45,143,99,0.3);
-        }
-
-        /* Separador */
-        .divider {
-            display: flex;
-            align-items: center;
-            text-align: center;
-            margin: 30px 0;
-            color: #9ca3af;
-        }
-
-        .divider::before,
-        .divider::after {
-            content: '';
-            flex: 1;
-            border-bottom: 2px solid #e5e7eb;
-        }
-
-        .divider span {
-            padding: 0 15px;
-            font-weight: 600;
-            text-transform: uppercase;
-            font-size: 0.85rem;
-            letter-spacing: 1px;
-        }
-
-        /* Saudação */
-        .user-greeting {
-            text-align: center;
-            margin-bottom: 20px;
-            padding: 12px 20px;
-            background: #f0f9f4;
-            border-radius: 50px;
-            color: #0b5e42;
-            font-weight: 600;
-        }
-
-        /* Botões de autenticação */
-        .auth-buttons {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            margin: 20px 0 25px;
-            flex-wrap: wrap;
-        }
-
         .btn-auth {
-            padding: 14px 36px;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 1rem;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            transition: all 0.3s;
-            flex: 1;
-            min-width: 180px;
-            justify-content: center;
-            border: 2px solid #0b5e42;
+            flex: 1; min-width: 140px;
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 12px 20px; border-radius: 10px;
+            font-weight: 700; font-size: .9rem; text-decoration: none;
+            border: 2px solid transparent; transition: all .2s; cursor: pointer;
         }
-
         .btn-auth-outline {
-            background: white;
-            color: #0b5e42;
+            background: white; color: var(--cor-primaria);
+            border-color: var(--cor-primaria);
         }
-
         .btn-auth-outline:hover {
-            background: #0b5e42;
-            color: white;
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(11,94,66,0.2);
+            background: var(--cor-primaria); color: white;
         }
-
         .btn-auth-filled {
-            background: #0b5e42;
-            color: white;
+            background: var(--cor-primaria); color: white;
+            border-color: var(--cor-primaria);
         }
-
-        .btn-auth-filled:hover {
-            background: #0a4c35;
-            color: white;
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(11,94,66,0.3);
-        }
-
+        .btn-auth-filled:hover { background: var(--cor-primaria-hover); border-color: var(--cor-primaria-hover); }
         .btn-auth-danger {
-            background: white;
-            color: #dc3545;
-            border-color: #dc3545;
+            background: white; color: #dc2626; border-color: #dc2626;
+        }
+        .btn-auth-danger:hover { background: #dc2626; color: white; }
+        .auth-info {
+            margin-top: 14px; text-align: center;
+            font-size: .82rem; color: #94a3b8;
         }
 
-        .btn-auth-danger:hover {
-            background: #dc3545;
-            color: white;
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(220,53,69,0.2);
-        }
-
-        /* Links rápidos (só para usuários logados) */
+        /* ── QUICK LINKS ── */
         .quick-links {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
-            padding: 12px 16px;
-            background: #e8f5e9;
-            border-radius: 14px;
-            margin-top: 5px;
+            display: flex; flex-wrap: wrap; gap: 6px;
+            background: #f0fdf4; border-radius: 10px;
+            padding: 12px 14px; margin-top: 14px;
         }
-
         .quick-links a {
-            color: #0b5e42;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.9rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 14px;
-            border-radius: 30px;
-            transition: all 0.3s;
+            display: inline-flex; align-items: center; gap: 6px;
+            color: var(--cor-primaria); font-weight: 600; font-size: .85rem;
+            text-decoration: none; padding: 5px 12px; border-radius: 20px;
+            transition: background .15s, color .15s;
         }
+        .quick-links a:hover { background: var(--cor-primaria); color: white; }
 
-        .quick-links a:hover {
-            background: #0b5e42;
-            color: white;
-        }
-
-        .quick-links .sep {
-            color: #d1d5db;
-            align-self: center;
-        }
-
+        /* ── FOOTER ── */
         .footer {
-            text-align: center;
-            margin-top: 35px;
-            color: #9ca3af;
-            font-size: 0.85rem;
-            line-height: 1.6;
+            text-align: center; margin-top: 20px;
+            font-size: .78rem; color: #94a3b8; line-height: 1.7;
         }
 
-        @media (max-width: 576px) {
-            .home-body { padding: 24px 16px; }
-            .home-header { padding: 24px 16px; }
-            .home-header h1 { font-size: 1.8rem; }
-            .home-header p { font-size: .95rem; }
-            .logo-icon { width: 80px; height: 80px; font-size: 3.2rem; margin-bottom: 14px; }
-            .search-card { padding: 24px 18px; margin-bottom: 20px; }
-            .search-icon { font-size: 3rem; margin-bottom: 12px; }
-            .search-title { font-size: 1.3rem; margin-bottom: 8px; }
-            .search-desc { font-size: .9rem; margin-bottom: 16px; }
-            .btn-search { padding: 12px 32px; font-size: .95rem; }
-            .auth-buttons { flex-direction: column; gap: 10px; }
-            .btn-auth { width: 100%; min-width: unset; }
+        /* ── RESPONSIVE ── */
+        @media (max-width: 600px) {
+            .hero { padding: 40px 16px 36px; }
+            .hero-titulo { font-size: 2.2rem; }
+            .hero-subtitulo { font-size: .95rem; }
+            .hero-icon { width: 76px; height: 76px; font-size: 2.2rem; }
+            .card-acao { padding: 18px 16px; gap: 14px; }
+            .card-acao-icon { width: 46px; height: 46px; font-size: 1.2rem; border-radius: 10px; }
+            .card-acao-titulo { font-size: 1rem; }
+            .auth-box { padding: 20px 16px; }
+            .btn-auth { min-width: 120px; font-size: .85rem; padding: 10px 14px; }
         }
     </style>
 </head>
 <body>
-<div class="container py-4">
-    <div class="row justify-content-center">
-        <div class="col-md-10 col-lg-8">
-            <div class="home-card">
 
-                <!-- Cabeçalho -->
-                <div class="home-header">
-                    <div class="logo-icon">
-                        <i class="fas fa-leaf"></i>
-                    </div>
-                    <h1>Penomato</h1>
-                    <p>Plataforma colaborativa para documentação botânica com validação científica</p>
-                    <div class="badge-bioma">🌳 Bioma: Cerrado (MVP)</div>
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-icon"><i class="fas fa-leaf"></i></div>
+    <h1 class="hero-titulo">Penomato</h1>
+    <p class="hero-subtitulo">Plataforma colaborativa para documentação botânica com validação científica</p>
+    <span class="hero-badge">Bioma: Cerrado (MVP)</span>
 
-                    <!-- Estatísticas da plataforma -->
-                    <div class="stats-grid">
+    <!-- Estatísticas -->
+    <div class="stats-strip">
 
-                        <!-- Espécies -->
-                        <div class="stat-col">
-                            <div class="stat-col-title">Espécies</div>
-                            <div class="stat-row destaque">
-                                <span class="stat-row-label">Cadastradas</span>
-                                <span class="stat-row-num"><?= number_format($stat_esp_total, 0, ',', '.') ?></span>
-                            </div>
-                            <div class="stat-row">
-                                <span class="stat-row-label">Sem dados</span>
-                                <span class="stat-row-num"><?= number_format($stat_esp_sem_dados, 0, ',', '.') ?></span>
-                            </div>
-                            <div class="stat-row">
-                                <span class="stat-row-label">Dados da internet</span>
-                                <span class="stat-row-num"><?= number_format($stat_esp_internet, 0, ',', '.') ?></span>
-                            </div>
-                            <div class="stat-row">
-                                <span class="stat-row-label">Confirmadas</span>
-                                <span class="stat-row-num"><?= number_format($stat_esp_confirmada, 0, ',', '.') ?></span>
-                            </div>
-                            <div class="stat-row">
-                                <span class="stat-row-label">Registradas</span>
-                                <span class="stat-row-num"><?= number_format($stat_esp_registrada, 0, ',', '.') ?></span>
-                            </div>
-                            <div class="stat-row">
-                                <span class="stat-row-label">Publicadas</span>
-                                <span class="stat-row-num"><?= number_format($stat_esp_publicada, 0, ',', '.') ?></span>
-                            </div>
-                        </div>
-
-                        <!-- Imagens -->
-                        <div class="stat-col">
-                            <div class="stat-col-title">Imagens</div>
-                            <div class="stat-row">
-                                <span class="stat-row-label">Da internet</span>
-                                <span class="stat-row-num"><?= number_format($stat_img_internet, 0, ',', '.') ?></span>
-                            </div>
-                            <div class="stat-row">
-                                <span class="stat-row-label">Exsicatas próprias</span>
-                                <span class="stat-row-num"><?= number_format($stat_img_campo, 0, ',', '.') ?></span>
-                            </div>
-                        </div>
-
-                        <!-- Artigos -->
-                        <div class="stat-col">
-                            <div class="stat-col-title">Artigos</div>
-                            <div class="stat-row">
-                                <span class="stat-row-label">Rascunho</span>
-                                <span class="stat-row-num"><?= number_format($stat_art_rascunho, 0, ',', '.') ?></span>
-                            </div>
-                            <div class="stat-row">
-                                <span class="stat-row-label">Revisado</span>
-                                <span class="stat-row-num"><?= number_format($stat_art_revisado, 0, ',', '.') ?></span>
-                            </div>
-                            <div class="stat-row">
-                                <span class="stat-row-label">Publicado</span>
-                                <span class="stat-row-num"><?= number_format($stat_art_publicado, 0, ',', '.') ?></span>
-                            </div>
-                        </div>
-
-                        <!-- Colaboradores -->
-                        <div class="stat-col">
-                            <div class="stat-col-title">Colaboradores</div>
-                            <?php
-                            $labels_col = [
-                                'identificador' => 'Identificador',
-                                'especialista'  => 'Especialista',
-                                'gestor'        => 'Gestor',
-                                'dev'           => 'Dev',
-                            ];
-                            foreach ($labels_col as $key => $label):
-                                $n = $stat_col[$key] ?? 0;
-                            ?>
-                            <div class="stat-row">
-                                <span class="stat-row-label"><?= $label ?></span>
-                                <span class="stat-row-num"><?= number_format($n, 0, ',', '.') ?></span>
-                            </div>
-                            <?php endforeach; ?>
-                        </div>
-
-                    </div>
-                </div>
-
-                <!-- Corpo -->
-                <div class="home-body">
-
-                    <!-- Card de pesquisa -->
-                    <a href="<?= APP_BASE ?>/src/Views/publico/busca_caracteristicas.php" class="search-card">
-                        <div class="search-icon">
-                            <i class="fas fa-search"></i>
-                        </div>
-                        <div class="search-title">PESQUISAR ESPÉCIES</div>
-                        <div class="search-desc">
-                            Busque por características morfológicas, nome científico ou nome popular
-                        </div>
-                        <span class="btn-search">
-                            <i class="fas fa-search me-2"></i>Acessar Busca
-                        </span>
-                    </a>
-
-                    <!-- Card Banco de Matrizes -->
-                    <a href="<?= APP_BASE ?>/src/Views/matrizes/index.php" class="search-card" style="background:#f0fdf6; border-color:#a7d7bf; margin-top:-16px">
-                        <div class="search-icon" style="color:#1a7a5a">
-                            <i class="fas fa-tree"></i>
-                        </div>
-                        <div class="search-title">BANCO DE MATRIZES</div>
-                        <div class="search-desc">
-                            Mapeie e encontre árvores nativas do Cerrado para coleta de sementes e material propagativo
-                        </div>
-                        <span class="btn-search" style="background:#1a7a5a">
-                            <i class="fas fa-map-marked-alt me-2"></i>Acessar Mapa
-                        </span>
-                    </a>
-
-                    <!-- Card REFLORA -->
-                    <a href="<?= APP_BASE ?>/src/Views/publico/flora_cerrado.php" class="search-card reflora-card">
-                        <div class="search-icon">
-                            <i class="fas fa-database"></i>
-                        </div>
-                        <div class="search-title">FLORA DO CERRADO</div>
-                        <div class="search-desc">
-                            Explore +14.000 espécies nativas com dados taxonômicos oficiais da base REFLORA — Jardim Botânico do Rio de Janeiro
-                        </div>
-                        <span class="btn-search btn-reflora">
-                            <i class="fas fa-leaf me-2"></i>Explorar Flora
-                        </span>
-                    </a>
-
-                    <!-- Separador -->
-                    <div class="divider">
-                        <span>ACESSO AO SISTEMA</span>
-                    </div>
-
-                    <?php if (!$logado): ?>
-
-                        <!-- Não logado -->
-                        <div class="auth-buttons">
-                            <a href="<?= APP_BASE ?>/src/Views/auth/login.php" class="btn-auth btn-auth-outline">
-                                <i class="fas fa-sign-in-alt"></i> Entrar
-                            </a>
-                            <a href="<?= APP_BASE ?>/src/Views/auth/cadastro.php" class="btn-auth btn-auth-filled">
-                                <i class="fas fa-user-plus"></i> Cadastrar-se
-                            </a>
-                        </div>
-
-                        <p class="text-center text-muted small">
-                            Faça login para contribuir com dados, imagens e revisões
-                        </p>
-
-                    <?php else: ?>
-
-                        <!-- Logado -->
-                        <div class="user-greeting">
-                            <i class="fas fa-user-circle me-2"></i>
-                            Olá, <strong><?php echo htmlspecialchars($nome); ?></strong>!
-                            <?php if ($tipo !== 'visitante'): ?>
-                                <span class="ms-2 badge bg-success"><?php echo htmlspecialchars(ucfirst($tipo)); ?></span>
-                            <?php endif; ?>
-                        </div>
-
-                        <div class="auth-buttons">
-                            <a href="<?php echo $url_painel; ?>" class="btn-auth btn-auth-outline">
-                                <i class="fas fa-tachometer-alt"></i>
-                                <?php echo $tipo === 'gestor' ? 'Painel do Gestor' : 'Meu Painel'; ?>
-                            </a>
-                            <a href="<?= APP_BASE ?>/src/Views/usuario/meu_perfil.php" class="btn-auth btn-auth-outline">
-                                <i class="fas fa-user"></i> Meu Perfil
-                            </a>
-                            <a href="<?= APP_BASE ?>/src/Controllers/auth/logout_controlador.php" class="btn-auth btn-auth-danger">
-                                <i class="fas fa-sign-out-alt"></i> Sair
-                            </a>
-                        </div>
-
-                        <!-- Links rápidos por tipo -->
-                        <?php if (in_array($tipo, ['colaborador', 'gestor'])): ?>
-                        <div class="quick-links">
-                            <a href="<?= APP_BASE ?>/src/Views/colaborador/upload_imagem.php">
-                                <i class="fas fa-camera"></i> Upload de Imagens
-                            </a>
-                            <span class="sep">|</span>
-                            <a href="<?= APP_BASE ?>/src/Views/colaborador/cadastrar_caracteristicas.php">
-                                <i class="fas fa-pen-fancy"></i> Descrever Espécie
-                            </a>
-                        </div>
-                        <?php elseif ($tipo === 'revisor'): ?>
-                        <div class="quick-links">
-                            <a href="<?= APP_BASE ?>/src/Views/revisor/painel_revisor.php">
-                                <i class="fas fa-clipboard-check"></i> Fila de Revisão
-                            </a>
-                        </div>
-                        <?php endif; ?>
-
-                    <?php endif; ?>
-
-                    <!-- Rodapé -->
-                    <div class="footer">
-                        © <?php echo date('Y'); ?> Penomato<br>
-                        Desenvolvido como Projeto Integrador do Curso de Tecnologia da Informação da UFMS,
-                        em parceria com o Grupo de Estudos em Botânica e Recursos Florestais da UEMS.
-                    </div>
-
-                </div>
+        <div class="stat-col">
+            <div class="stat-col-title">Espécies</div>
+            <div class="stat-row destaque">
+                <span class="stat-row-label">Cadastradas</span>
+                <span class="stat-row-num"><?= number_format($stat_esp_total, 0, ',', '.') ?></span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-row-label">Sem dados</span>
+                <span class="stat-row-num"><?= number_format($stat_esp_sem_dados, 0, ',', '.') ?></span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-row-label">Da internet</span>
+                <span class="stat-row-num"><?= number_format($stat_esp_internet, 0, ',', '.') ?></span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-row-label">Confirmadas</span>
+                <span class="stat-row-num"><?= number_format($stat_esp_confirmada, 0, ',', '.') ?></span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-row-label">Registradas</span>
+                <span class="stat-row-num"><?= number_format($stat_esp_registrada, 0, ',', '.') ?></span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-row-label">Publicadas</span>
+                <span class="stat-row-num"><?= number_format($stat_esp_publicada, 0, ',', '.') ?></span>
             </div>
         </div>
+
+        <div class="stat-col">
+            <div class="stat-col-title">Imagens</div>
+            <div class="stat-row">
+                <span class="stat-row-label">Da internet</span>
+                <span class="stat-row-num"><?= number_format($stat_img_internet, 0, ',', '.') ?></span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-row-label">Exsicatas</span>
+                <span class="stat-row-num"><?= number_format($stat_img_campo, 0, ',', '.') ?></span>
+            </div>
+        </div>
+
+        <div class="stat-col">
+            <div class="stat-col-title">Artigos</div>
+            <div class="stat-row">
+                <span class="stat-row-label">Rascunho</span>
+                <span class="stat-row-num"><?= number_format($stat_art_rascunho, 0, ',', '.') ?></span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-row-label">Revisado</span>
+                <span class="stat-row-num"><?= number_format($stat_art_revisado, 0, ',', '.') ?></span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-row-label">Publicado</span>
+                <span class="stat-row-num"><?= number_format($stat_art_publicado, 0, ',', '.') ?></span>
+            </div>
+        </div>
+
+        <div class="stat-col">
+            <div class="stat-col-title">Colaboradores</div>
+            <?php
+            $labels_col = [
+                'identificador' => 'Identificador',
+                'especialista'  => 'Especialista',
+                'gestor'        => 'Gestor',
+                'dev'           => 'Dev',
+            ];
+            foreach ($labels_col as $key => $label):
+                $n = $stat_col[$key] ?? 0;
+            ?>
+            <div class="stat-row">
+                <span class="stat-row-label"><?= $label ?></span>
+                <span class="stat-row-num"><?= number_format($n, 0, ',', '.') ?></span>
+            </div>
+            <?php endforeach; ?>
+        </div>
+
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<!-- CONTEÚDO PRINCIPAL -->
+<div class="wrapper">
+
+    <!-- Cards de acesso -->
+    <div class="section-label"><i class="fas fa-compass"></i> Explorar o acervo</div>
+
+    <div class="cards-acoes">
+
+        <a href="<?= APP_BASE ?>/src/Views/publico/busca_caracteristicas.php" class="card-acao">
+            <div class="card-acao-icon verde"><i class="fas fa-search"></i></div>
+            <div class="card-acao-corpo">
+                <div class="card-acao-titulo">Pesquisar espécies</div>
+                <div class="card-acao-desc">Busque por características morfológicas, nome científico ou nome popular</div>
+            </div>
+            <i class="fas fa-chevron-right card-acao-seta"></i>
+        </a>
+
+        <a href="<?= APP_BASE ?>/src/Views/matrizes/index.php" class="card-acao">
+            <div class="card-acao-icon teal"><i class="fas fa-tree"></i></div>
+            <div class="card-acao-corpo">
+                <div class="card-acao-titulo">Banco de matrizes</div>
+                <div class="card-acao-desc">Mapeie e encontre árvores nativas do Cerrado para coleta de sementes e material propagativo</div>
+            </div>
+            <i class="fas fa-chevron-right card-acao-seta"></i>
+        </a>
+
+        <a href="<?= APP_BASE ?>/src/Views/publico/flora_cerrado.php" class="card-acao">
+            <div class="card-acao-icon esmeralda"><i class="fas fa-database"></i></div>
+            <div class="card-acao-corpo">
+                <div class="card-acao-titulo">Flora do Cerrado</div>
+                <div class="card-acao-desc">+14.000 espécies nativas com dados taxonômicos oficiais da base REFLORA — Jardim Botânico do Rio de Janeiro</div>
+            </div>
+            <i class="fas fa-chevron-right card-acao-seta"></i>
+        </a>
+
+    </div>
+
+    <!-- Auth -->
+    <div class="section-label" style="margin-top:16px;"><i class="fas fa-lock"></i> Acesso ao sistema</div>
+
+    <div class="auth-box">
+
+        <?php if (!$logado): ?>
+
+            <p style="text-align:center;color:#64748b;font-size:.9rem;margin:0 0 18px;">
+                Faça login para contribuir com dados, imagens e revisões
+            </p>
+            <div class="auth-btns">
+                <a href="<?= APP_BASE ?>/src/Views/auth/login.php" class="btn-auth btn-auth-outline">
+                    <i class="fas fa-sign-in-alt"></i> Entrar
+                </a>
+                <a href="<?= APP_BASE ?>/src/Views/auth/cadastro.php" class="btn-auth btn-auth-filled">
+                    <i class="fas fa-user-plus"></i> Cadastrar-se
+                </a>
+            </div>
+
+        <?php else: ?>
+
+            <div class="auth-saudacao">
+                <i class="fas fa-user-circle" style="font-size:1.5rem;color:#15803d;flex-shrink:0;"></i>
+                <div>
+                    <div class="auth-saudacao-nome">Olá, <?= htmlspecialchars($nome) ?>!</div>
+                </div>
+                <span class="auth-saudacao-tipo" style="margin-left:auto;"><?= htmlspecialchars(ucfirst($tipo)) ?></span>
+            </div>
+
+            <div class="auth-btns">
+                <a href="<?= $url_painel ?>" class="btn-auth btn-auth-outline">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <?= $tipo === 'gestor' ? 'Painel do Gestor' : 'Meu Painel' ?>
+                </a>
+                <a href="<?= APP_BASE ?>/src/Views/usuario/meu_perfil.php" class="btn-auth btn-auth-outline">
+                    <i class="fas fa-user"></i> Meu Perfil
+                </a>
+                <a href="<?= APP_BASE ?>/src/Controllers/auth/logout_controlador.php" class="btn-auth btn-auth-danger">
+                    <i class="fas fa-sign-out-alt"></i> Sair
+                </a>
+            </div>
+
+            <?php if (in_array($tipo, ['colaborador', 'gestor'])): ?>
+            <div class="quick-links">
+                <a href="<?= APP_BASE ?>/src/Views/colaborador/upload_imagem.php">
+                    <i class="fas fa-camera"></i> Upload de Imagens
+                </a>
+                <a href="<?= APP_BASE ?>/src/Views/colaborador/cadastrar_caracteristicas.php">
+                    <i class="fas fa-pen-fancy"></i> Descrever Espécie
+                </a>
+            </div>
+            <?php elseif ($tipo === 'revisor'): ?>
+            <div class="quick-links">
+                <a href="<?= APP_BASE ?>/src/Views/revisor/painel_revisor.php">
+                    <i class="fas fa-clipboard-check"></i> Fila de Revisão
+                </a>
+            </div>
+            <?php endif; ?>
+
+        <?php endif; ?>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        © <?= date('Y') ?> Penomato<br>
+        Desenvolvido como Projeto Integrador do Curso de Tecnologia da Informação da UFMS,<br>
+        em parceria com o Grupo de Estudos em Botânica e Recursos Florestais da UEMS.
+    </div>
+
+</div>
+
 </body>
 </html>
