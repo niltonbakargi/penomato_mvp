@@ -727,39 +727,6 @@ foreach ($especies as $esp):
         </div>
         <?php endif; ?>
 
-        <!-- CARACTERÍSTICAS -->
-        <?php
-        $grupos_caract = [
-            ['nome' => 'Folha',   'icon' => 'fa-leaf',           'dados' => $esp['folha']],
-            ['nome' => 'Flor',    'icon' => 'fa-spa',            'dados' => $esp['flor']],
-            ['nome' => 'Fruto',   'icon' => 'fa-apple-whole',    'dados' => $esp['fruto']],
-            ['nome' => 'Semente', 'icon' => 'fa-seedling',       'dados' => $esp['semente']],
-            ['nome' => 'Caule',   'icon' => 'fa-ruler-vertical', 'dados' => $esp['caule']],
-            ['nome' => 'Outras',  'icon' => 'fa-circle-info',    'dados' => $esp['outras']],
-        ];
-        $tem_caract = false;
-        foreach ($grupos_caract as $g) { if (!empty($g['dados'])) { $tem_caract = true; break; } }
-        ?>
-        <?php if ($tem_caract): ?>
-        <div class="secao-caract">
-            <div class="secao-titulo"><i class="fas fa-list-ul"></i> Características morfológicas</div>
-            <?php foreach ($grupos_caract as $grupo):
-                if (empty($grupo['dados'])) continue;
-            ?>
-            <details class="caract-grupo" open>
-                <summary><i class="fas <?= $grupo['icon'] ?>"></i>&nbsp; <?= htmlspecialchars($grupo['nome']) ?></summary>
-                <div class="caract-grid">
-                    <?php foreach ($grupo['dados'] as $lbl => $val): ?>
-                    <div class="caract-item">
-                        <div class="caract-label"><?= htmlspecialchars($lbl) ?></div>
-                        <div class="caract-valor"><?= htmlspecialchars($val) ?></div>
-                    </div>
-                    <?php endforeach; ?>
-                </div>
-            </details>
-            <?php endforeach; ?>
-        </div>
-        <?php endif; ?>
 
     </div><!-- /ficha-conteudo -->
 
