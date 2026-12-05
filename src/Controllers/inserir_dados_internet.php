@@ -130,21 +130,33 @@ fim_post_inserir:
     <style>
         /* ── Planilha de campos ── */
         .section-title {
-            background: var(--cor-primaria);
-            color: #fff;
-            padding: 9px 14px;
-            margin: 24px 0 14px;
-            border-radius: 6px;
+            color: var(--cor-primaria);
+            padding: 10px 0 8px;
+            margin: 28px 0 12px;
+            border-bottom: 2px solid var(--cor-primaria);
             font-size: 0.95em;
-            font-weight: 600;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
         }
+        .section-title::after {
+            content: '▲';
+            font-size: 0.65rem;
+            opacity: 0.6;
+            transition: transform 0.2s;
+        }
+        .section-title.collapsed::after { transform: rotate(180deg); }
+        .accordion-body.collapsed { display: none; }
         .input-group {
             display: flex;
             gap: 12px;
             margin-bottom: 14px;
             align-items: flex-start;
         }
-        .main-input { flex: 2; }
+        .main-input { flex: 3; }
         .ref-col    { flex: 1; }
         .input-group label {
             display: block;
@@ -173,21 +185,99 @@ fim_post_inserir:
         .auto-filled { border-color: var(--cor-primaria) !important; background: #f0faf5; }
         .ref-wrapper { display: flex; }
         .ref-wrapper input { flex: 1; }
-        /* ── Botão IA ── */
-        .ia-toolbar {
-            display: flex; align-items: center; justify-content: flex-end;
-            gap: 10px; margin-bottom: 16px;
+        /* ── Banner IA ── */
+        .ia-banner {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: linear-gradient(135deg, var(--verde-50) 0%, #d6f0e0 100%);
+            border: 1.5px solid var(--cor-primaria);
+            border-radius: 10px;
+            padding: 18px 22px;
+            margin-bottom: 20px;
         }
-        #ia_status { margin-top: 8px; }
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        .ia-banner-icon { font-size: 2.2rem; flex-shrink: 0; }
+        .ia-banner-text { flex: 1; }
+        .ia-banner-text strong { display: block; font-size: 1rem; color: var(--cor-primaria); margin-bottom: 3px; }
+        .ia-banner-text span   { font-size: 0.82rem; color: var(--cinza-600); }
+        .ia-banner-actions     { display: flex; gap: 8px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+        .ia-reflora-btn {
+            padding: 9px 16px;
+            border: 1.5px solid var(--cor-primaria);
+            border-radius: 30px;
+            background: white;
+            color: var(--cor-primaria);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
         }
-        
+        .ia-reflora-btn:hover { background: var(--verde-50); }
+        .ia-banner-btn {
+            padding: 10px 22px;
+            border: none;
+            border-radius: 30px;
+            background: var(--cor-primaria);
+            color: white;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+        .ia-banner-btn:hover { background: var(--cor-primaria-hover); transform: translateY(-1px); }
+        #ia_status { margin-bottom: 16px; }
+
+        /* ── Indicador de passos ── */
+        .steps-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 0 4px;
+        }
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+        .step-num {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--cinza-200);
+            color: var(--cinza-500);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.88rem;
+        }
+        .step.done .step-num  { background: var(--sucesso-cor); color: white; }
+        .step.active .step-num {
+            background: var(--cor-primaria);
+            color: white;
+            box-shadow: 0 0 0 4px rgba(11,94,66,0.15);
+        }
+        .step-label {
+            font-size: 0.72rem;
+            color: var(--cinza-500);
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .step.done .step-label   { color: var(--sucesso-cor); font-weight: 600; }
+        .step.active .step-label { color: var(--cor-primaria); font-weight: 700; }
+        .step-line {
+            height: 2px;
+            width: 80px;
+            background: var(--cinza-200);
+            margin: 0 6px 24px;
+        }
+        .step-line.done { background: var(--sucesso-cor); }
+        *, *::before, *::after { box-sizing: border-box; }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f5f2e9;
+            background-color: var(--cinza-50);
             padding: 30px 20px;
             color: #2c3e50;
         }
@@ -770,12 +860,10 @@ fim_post_inserir:
             }
             .main-input, .ref-col { flex: none; width: 100%; }
 
-            /* Toolbar IA */
-            .ia-toolbar {
-                flex-direction: column;
-                align-items: stretch;
-            }
-            #btn_pesquisar_ia { width: 100%; justify-content: center; }
+            /* Banner IA */
+            .ia-banner { flex-direction: column; align-items: stretch; }
+            .ia-banner-actions { justify-content: stretch; }
+            .ia-reflora-btn, .ia-banner-btn { width: 100%; text-align: center; }
 
             /* Botões de salvar */
             .save-button-container {
@@ -815,6 +903,24 @@ fim_post_inserir:
             <div class="subtitle">PASSO 3: Use a pesquisa por IA para preencher as características morfológicas</div>
         </div>
 
+        <!-- Indicador de passos -->
+        <div class="steps-bar">
+            <div class="step done">
+                <span class="step-num">✓</span>
+                <span class="step-label">Espécie</span>
+            </div>
+            <div class="step-line done"></div>
+            <div class="step done">
+                <span class="step-num">✓</span>
+                <span class="step-label">Imagens</span>
+            </div>
+            <div class="step-line done"></div>
+            <div class="step active">
+                <span class="step-num">3</span>
+                <span class="step-label">Dados</span>
+            </div>
+        </div>
+
         <?php if (!empty($erro)): ?>
             <div class="alert alert-danger">❌ <?php echo $erro; ?></div>
         <?php endif; ?>
@@ -831,13 +937,16 @@ fim_post_inserir:
         ══════════════════════════════════════════ -->
         <div class="paper-card">
 
-            <div class="ia-toolbar">
-                <button type="button" id="btn_buscar_reflora" class="btn btn-secondary">
-                    🌿 Buscar no REFLORA
-                </button>
-                <button type="button" id="btn_pesquisar_ia" class="btn btn-primary">
-                    🤖 Pesquisar com IA
-                </button>
+            <div class="ia-banner">
+                <div class="ia-banner-icon">🤖</div>
+                <div class="ia-banner-text">
+                    <strong>Preenchimento automático por IA</strong>
+                    <span>A IA pesquisa em bases científicas e preenche os campos abaixo. Revise antes de salvar.</span>
+                </div>
+                <div class="ia-banner-actions">
+                    <button type="button" id="btn_buscar_reflora" class="ia-reflora-btn">🌿 REFLORA</button>
+                    <button type="button" id="btn_pesquisar_ia" class="ia-banner-btn">🤖 Pesquisar com IA</button>
+                </div>
             </div>
             <div id="ia_status" style="display:none;" class="alert"></div>
 
@@ -2058,6 +2167,18 @@ fim_post_inserir:
         if (divisaoSel) divisaoSel.addEventListener('change', atualizar);
         atualizar();
     })();
+
+    // ── Acordeão das seções ──────────────────────────────────────
+    document.querySelectorAll('.section-title').forEach(function(title) {
+        title.addEventListener('click', function() {
+            var collapsed = this.classList.toggle('collapsed');
+            var next = this.nextElementSibling;
+            while (next && !next.classList.contains('section-title')) {
+                next.style.display = collapsed ? 'none' : '';
+                next = next.nextElementSibling;
+            }
+        });
+    });
     </script>
 </body>
 </html>

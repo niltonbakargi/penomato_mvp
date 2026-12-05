@@ -110,7 +110,7 @@ $parte_selecionada = isset($_GET['parte']) ? $_GET['parte'] : '';
         }
 
         .container {
-            max-width: 1400px;
+            max-width: 960px;
             margin: 0 auto;
             position: relative;
         }
@@ -235,11 +235,11 @@ $parte_selecionada = isset($_GET['parte']) ? $_GET['parte'] : '';
         }
 
         .progress-bar {
-            height: 20px;
+            height: 8px;
             background-color: var(--cinza-200);
             border-radius: 10px;
             overflow: hidden;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .progress-fill {
@@ -333,11 +333,12 @@ $parte_selecionada = isset($_GET['parte']) ? $_GET['parte'] : '';
 
         /* Formulário de upload */
         .upload-parte-form {
-            background-color: var(--cinza-50);
-            border: 3px solid var(--cor-primaria);
-            border-radius: 12px;
-            padding: 30px;
-            margin: 30px 0;
+            background-color: white;
+            border: 1px solid var(--cinza-200);
+            border-top: 3px solid var(--cor-primaria);
+            border-radius: 8px;
+            padding: 24px;
+            margin: 24px 0;
         }
 
         .upload-parte-form h3 {
@@ -360,11 +361,11 @@ $parte_selecionada = isset($_GET['parte']) ? $_GET['parte'] : '';
         }
 
         .parte-info-icone {
-            font-size: 3rem;
+            font-size: 2rem;
         }
 
         .parte-info-nome {
-            font-size: 1.8rem;
+            font-size: 1.2rem;
             font-weight: 600;
             color: var(--cor-primaria);
         }
@@ -462,7 +463,8 @@ $parte_selecionada = isset($_GET['parte']) ? $_GET['parte'] : '';
         /* CAMPOS DA FONTE (URL SEPARADA) */
         /* ================================================ */
         .fonte-info {
-            background-color: #edf2f7;
+            background-color: var(--cinza-50);
+            border: 1px solid var(--cinza-200);
             padding: 20px;
             border-radius: 8px;
             margin: 20px 0;
@@ -670,6 +672,53 @@ $parte_selecionada = isset($_GET['parte']) ? $_GET['parte'] : '';
             font-size: 0.85rem;
             margin-top: 30px;
         }
+
+        /* ── Indicador de passos ── */
+        .steps-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 0 4px;
+        }
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+        .step-num {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--cinza-200);
+            color: var(--cinza-500);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.88rem;
+        }
+        .step.done .step-num  { background: var(--sucesso-cor); color: white; }
+        .step.active .step-num {
+            background: var(--cor-primaria);
+            color: white;
+            box-shadow: 0 0 0 4px rgba(11,94,66,0.15);
+        }
+        .step-label {
+            font-size: 0.72rem;
+            color: var(--cinza-500);
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .step.done .step-label   { color: var(--sucesso-cor); font-weight: 600; }
+        .step.active .step-label { color: var(--cor-primaria); font-weight: 700; }
+        .step-line {
+            height: 2px;
+            width: 80px;
+            background: var(--cinza-200);
+            margin: 0 6px 24px;
+        }
+        .step-line.done { background: var(--sucesso-cor); }
 
         @media (max-width: 768px) {
             body { padding: var(--esp-3); }
@@ -935,8 +984,23 @@ $parte_selecionada = isset($_GET['parte']) ? $_GET['parte'] : '';
         <!-- Cabeçalho -->
         <div class="header">
             <h1>📸 PENOMATO • UPLOAD DE IMAGENS</h1>
-            <div class="subtitle">
-                PASSO 2: Adicione as imagens para cada parte da planta
+        </div>
+
+        <!-- Indicador de passos -->
+        <div class="steps-bar">
+            <div class="step done">
+                <span class="step-num">✓</span>
+                <span class="step-label">Espécie</span>
+            </div>
+            <div class="step-line done"></div>
+            <div class="step active">
+                <span class="step-num">2</span>
+                <span class="step-label">Imagens</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step">
+                <span class="step-num">3</span>
+                <span class="step-label">Dados</span>
             </div>
         </div>
 
