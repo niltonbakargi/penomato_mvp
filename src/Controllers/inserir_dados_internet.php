@@ -162,7 +162,7 @@ fim_post_inserir:
             padding: 7px 10px;
             border: 1px solid #ccc;
             border-radius: 5px;
-            font-size: 0.9em;
+            font-size: 1rem; /* >= 16px evita zoom automático no iOS */
             font-family: inherit;
             transition: border-color 0.15s;
         }
@@ -743,19 +743,57 @@ fim_post_inserir:
         }
         
         @media (max-width: 768px) {
+            body { padding: 12px; }
+
             .user-info {
                 position: static;
                 margin-bottom: 20px;
                 justify-content: center;
             }
-            
+
             .current-species {
                 flex-direction: column;
                 text-align: center;
             }
-            
+
             .current-species span {
                 margin-left: 0;
+            }
+
+            .paper-header { padding: 20px; }
+            .paper-header h1 { font-size: 1.3rem; }
+
+            /* Campos do formulário: empilhar campo + ref */
+            .input-group {
+                flex-direction: column;
+                gap: 4px;
+            }
+            .main-input, .ref-col { flex: none; width: 100%; }
+
+            /* Toolbar IA */
+            .ia-toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            #btn_pesquisar_ia { width: 100%; justify-content: center; }
+
+            /* Botões de salvar */
+            .save-button-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .save-button-container .btn-save,
+            .save-button-container .btn-back-to-images {
+                width: 100%;
+                justify-content: center;
+                text-align: center;
+            }
+
+            /* Modal de divergências */
+            .modal-container {
+                padding: 16px;
+                width: 95vw;
+                max-width: 95vw;
             }
         }
     </style>
