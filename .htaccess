@@ -45,7 +45,19 @@ font-src 'self' \
     https://cdnjs.cloudflare.com; \
 img-src 'self' data: \
     https://tile.openstreetmap.org \
-    https://*.tile.openstreetmap.org; \
+    https://*.tile.openstreetmap.org \
+    https://*.inaturalist.org \
+    https://inaturalist-open-data.s3.amazonaws.com \
+    https://*.s3.amazonaws.com \
+    https://upload.wikimedia.org \
+    https://*.wikimedia.org \
+    https://media.gbif.org \
+    https://*.gbif.org \
+    https://*.staticflickr.com \
+    https://live.staticflickr.com \
+    https://d2seqvvyy3b8p2.cloudfront.net \
+    https://*.cloudfront.net \
+    https://floradigital.ufsc.br; \
 connect-src 'self'; \
 frame-ancestors 'none'; \
 object-src 'none'; \
