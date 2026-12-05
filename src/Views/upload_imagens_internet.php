@@ -1229,8 +1229,9 @@ $parte_selecionada = isset($_GET['parte']) ? $_GET['parte'] : '';
                     <!-- Botões de parte (gerados por JS) -->
                     <div class="partes-atribuicao" id="partesAtribuicao"></div>
 
-                    <!-- Descartar -->
+                    <!-- Navegação: voltar / descartar -->
                     <div class="busca-descartar">
+                        <button id="btnVoltarImagem" onclick="voltarImagem()" class="btn-descartar-img" style="display:none;">← Voltar</button>
                         <button onclick="descartarImagem()" class="btn-descartar-img">→ Descartar esta imagem</button>
                     </div>
 
@@ -1388,6 +1389,9 @@ $parte_selecionada = isset($_GET['parte']) ? $_GET['parte'] : '';
         document.getElementById('buscaCounter').textContent =
             (busca.indice + 1) + ' / ' + busca.imagens.length;
 
+        const btnVoltar = document.getElementById('btnVoltarImagem');
+        if (btnVoltar) btnVoltar.style.display = busca.indice > 0 ? 'inline-block' : 'none';
+
         const img = document.getElementById('buscaImg');
         img.src     = c.url_thumbnail || c.url_foto;
         img.onclick = () => window.open(c.url_foto, '_blank');
@@ -1452,6 +1456,16 @@ $parte_selecionada = isset($_GET['parte']) ? $_GET['parte'] : '';
             mostrarEstadoBusca('loading');
             carregarImagens();
         } else {
+            mostrarImagemAtual();
+        }
+    }
+
+    // ------------------------------------------------
+    // Voltar para a imagem anterior
+    // ------------------------------------------------
+    function voltarImagem() {
+        if (busca.indice > 0) {
+            busca.indice--;
             mostrarImagemAtual();
         }
     }
