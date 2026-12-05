@@ -530,21 +530,12 @@ $candidatas_powo  = in_array($fonte_filtro, ['todas','powo'])          ? buscar_
 
 $todas = array_merge($candidatas_inat, $candidatas_wiki, $candidatas_gbif, $candidatas_flora, $candidatas_powo);
 
-// Filtrar e normalizar URLs problemáticas antes de pontuar:
-// 1. Remover HTTP (mixed content — bloqueado em página HTTPS)
-// 2. Remover Flickr (bloqueia hotlinking)
-// 3. Garantir que thumbnail também seja HTTPS
-$dominios_bloqueados = ['static.flickr.com', 'live.staticflickr.com', 'farm1.static', 'farm2.static', 'farm3.static', 'farm4.static', 'farm5.static', 'farm6.static', 'farm7.static', 'farm8.static', 'farm9.static'];
+// Filtrar URLs HTTP puras (mixed content — bloqueado em página HTTPS)
+// e normalizar thumbnail para HTTPS quando necessário
 $filtradas = [];
 foreach ($todas as $c) {
     $url = $c['url_foto'] ?? '';
     if (!str_starts_with($url, 'https://')) continue;
-    $bloqueado = false;
-    foreach ($dominios_bloqueados as $dom) {
-        if (str_contains($url, $dom)) { $bloqueado = true; break; }
-    }
-    if ($bloqueado) continue;
-    // Garantir thumbnail HTTPS
     if (empty($c['url_thumbnail']) || !str_starts_with($c['url_thumbnail'], 'https://')) {
         $c['url_thumbnail'] = $url;
     }

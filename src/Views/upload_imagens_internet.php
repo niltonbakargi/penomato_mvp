@@ -1389,22 +1389,9 @@ $parte_selecionada = isset($_GET['parte']) ? $_GET['parte'] : '';
             (busca.indice + 1) + ' / ' + busca.imagens.length;
 
         const img = document.getElementById('buscaImg');
+        img.onerror = null;
         img.src     = c.url_thumbnail || c.url_foto;
         img.onclick = () => window.open(c.url_foto, '_blank');
-        img.onerror = function() {
-            if (this.src !== c.url_foto && c.url_foto) {
-                // thumbnail falhou → tenta a foto em tamanho original
-                this.onerror = function() {
-                    // ambas falharam → pula para próxima imagem automaticamente
-                    this.onerror = null;
-                    setTimeout(() => avancarImagem(), 150);
-                };
-                this.src = c.url_foto;
-            } else {
-                this.onerror = null;
-                setTimeout(() => avancarImagem(), 150);
-            }
-        };
 
         document.getElementById('buscaMetaAutor').textContent   = c.autor      || '—';
         document.getElementById('buscaMetaLicenca').textContent = c.licenca    || '—';
