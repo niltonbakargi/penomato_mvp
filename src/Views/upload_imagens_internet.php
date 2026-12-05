@@ -423,41 +423,6 @@ $parte_selecionada = isset($_GET['parte']) ? $_GET['parte'] : '';
             pointer-events: none;
         }
 
-        /* Botões de seleção de arquivo / câmera */
-        .upload-botoes {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-        .btn-upload-arquivo,
-        .btn-upload-camera {
-            flex: 1;
-            min-width: 140px;
-            padding: 12px 20px;
-            border: 2px solid var(--cor-primaria);
-            border-radius: 50px;
-            background: var(--branco);
-            color: var(--cor-primaria);
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: all 0.2s;
-        }
-        .btn-upload-arquivo:hover,
-        .btn-upload-camera:hover {
-            background: var(--cor-primaria);
-            color: var(--branco);
-        }
-
-        /* Visibilidade desktop/mobile */
-        .apenas-desktop { display: inline; }
-        .apenas-mobile  { display: none; }
-
         /* ================================================ */
         /* CAMPOS DA FONTE (URL SEPARADA) */
         /* ================================================ */
@@ -672,60 +637,11 @@ $parte_selecionada = isset($_GET['parte']) ? $_GET['parte'] : '';
         }
 
         @media (max-width: 768px) {
-            body { padding: var(--esp-3); }
-
             .user-info {
                 position: static;
                 margin-bottom: 20px;
                 justify-content: center;
             }
-
-            .header { padding: 20px; }
-            .header h1 { font-size: 1.3rem; }
-
-            .card { padding: 20px; }
-
-            .partes-grid {
-                grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
-                gap: 8px;
-            }
-            .parte-icone { font-size: 1.5rem; }
-
-            .upload-parte-form { padding: 16px; }
-            .upload-parte-form h3 { font-size: 1rem; flex-wrap: wrap; }
-
-            .parte-info { flex-wrap: wrap; }
-            .parte-info-status { margin-left: 0; width: 100%; text-align: center; margin-top: 8px; }
-            .parte-info-icone { font-size: 2rem; }
-            .parte-info-nome { font-size: 1.3rem; }
-
-            .colar-area { padding: 24px 16px; }
-            .colar-area .icone { font-size: 2.5rem; }
-
-            .apenas-desktop { display: none; }
-            .apenas-mobile  { display: inline; }
-
-            /* No mobile, câmera fica preenchida por padrão */
-            .btn-upload-camera {
-                background: var(--cor-primaria);
-                color: var(--branco);
-            }
-
-            /* Modal de busca */
-            .busca-header { flex-wrap: wrap; padding: var(--esp-3) var(--esp-4); }
-            .busca-header h2 { font-size: 1rem; white-space: normal; }
-            .busca-especie-nome { order: 3; width: 100%; white-space: normal; }
-
-            /* Botões de fonte — wrap */
-            #buscaFontes { gap: 4px; padding: 8px 12px; }
-            .btn-fonte { font-size: 0.75rem; padding: 4px 10px; }
-
-            .action-buttons { flex-direction: column; align-items: stretch; }
-            .action-buttons > * { width: 100%; }
-            .action-buttons .btn,
-            .action-buttons a.btn { justify-content: center; }
-
-            .btn { padding: 12px 24px; font-size: 1rem; }
         }
 
         /* ================================================ */
@@ -1048,34 +964,14 @@ $parte_selecionada = isset($_GET['parte']) ? $_GET['parte'] : '';
                     <input type="hidden" name="parte_planta" value="<?php echo $parte_selecionada; ?>">
                     
                     <!-- ================================================ -->
-                    <!-- ÁREA PARA COLAR A IMAGEM (Ctrl+V) / SELECIONAR NO MOBILE -->
+                    <!-- ÁREA PARA COLAR A IMAGEM (Ctrl+V) -->
                     <!-- ================================================ -->
-                    <div class="colar-area" id="colarArea" onclick="colarAreaClicada()">
+                    <div class="colar-area" id="colarArea" onclick="document.getElementById('colarInput').focus()">
                         <div class="icone">📋</div>
-                        <div class="texto">
-                            <span class="apenas-desktop">Cole a imagem aqui (Ctrl+V)</span>
-                            <span class="apenas-mobile">Toque para escolher imagem da galeria</span>
-                        </div>
-                        <div class="subtexto">
-                            <span class="apenas-desktop">Copie a imagem de qualquer lugar e cole neste campo</span>
-                            <span class="apenas-mobile">Ou use os botões abaixo para câmera / galeria</span>
-                        </div>
+                        <div class="texto">Cole a imagem aqui (Ctrl+V)</div>
+                        <div class="subtexto">Copie a imagem de qualquer lugar e cole neste campo</div>
                         <textarea id="colarInput" placeholder="Clique aqui e pressione Ctrl+V para colar a imagem..."></textarea>
                     </div>
-
-                    <!-- Botões de seleção de arquivo / câmera -->
-                    <div class="upload-botoes">
-                        <button type="button" class="btn-upload-arquivo" onclick="document.getElementById('arquivoInput').click()">
-                            <i class="fas fa-images"></i>
-                            <span class="apenas-desktop">Selecionar arquivo</span>
-                            <span class="apenas-mobile">Galeria</span>
-                        </button>
-                        <button type="button" class="btn-upload-camera" onclick="document.getElementById('cameraInput').click()">
-                            <i class="fas fa-camera"></i> Câmera
-                        </button>
-                    </div>
-                    <input type="file" id="arquivoInput" accept="image/*" style="display:none">
-                    <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none">
 
                     <!-- Campo hidden para armazenar a imagem em base64 -->
                     <input type="hidden" name="imagem_base64" id="imagemBase64">
@@ -1389,7 +1285,6 @@ $parte_selecionada = isset($_GET['parte']) ? $_GET['parte'] : '';
             (busca.indice + 1) + ' / ' + busca.imagens.length;
 
         const img = document.getElementById('buscaImg');
-        img.onerror = null;
         img.src     = c.url_thumbnail || c.url_foto;
         img.onclick = () => window.open(c.url_foto, '_blank');
 
@@ -1582,7 +1477,7 @@ $parte_selecionada = isset($_GET['parte']) ? $_GET['parte'] : '';
     }
 
     // ================================================
-    // SCRIPT PARA COLAR IMAGEM (Ctrl+V) E SELEÇÃO DE ARQUIVO / CÂMERA
+    // SCRIPT PARA COLAR IMAGEM (Ctrl+V) — fallback manual
     // ================================================
     const colarArea = document.getElementById('colarArea');
     const colarInput = document.getElementById('colarInput');
@@ -1590,116 +1485,53 @@ $parte_selecionada = isset($_GET['parte']) ? $_GET['parte'] : '';
     const imagemBase64 = document.getElementById('imagemBase64');
     const btnEnviar = document.getElementById('btnEnviar');
 
+    // Variável para armazenar a imagem colada
     let imagemColada = null;
 
-    // ------------------------------------------------
-    // Exibir imagem selecionada/colada na colar-area
-    // ------------------------------------------------
-    function exibirImagemNaArea(dataUrl, tamanhoKB) {
-        imagemColada = dataUrl;
-        imagemBase64.value = dataUrl;
-        colarArea.innerHTML = `
-            <img src="${dataUrl}" alt="Imagem selecionada"
-                 style="max-width:100%;max-height:320px;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,0.15);display:block;margin:0 auto;">
-            <div style="margin-top:12px;font-size:0.9rem;color:#155724;font-weight:600;">
-                ✅ Imagem carregada (${tamanhoKB} KB)
-            </div>
-            <button type="button" onclick="removerImagem()"
-                    style="margin-top:10px;padding:6px 18px;border:2px solid var(--perigo-cor);background:white;color:var(--perigo-cor);border-radius:20px;cursor:pointer;font-weight:600;">
-                × Remover imagem
-            </button>
-        `;
-        colarArea.style.backgroundColor = 'var(--verde-50)';
-        colarArea.style.borderColor = 'var(--sucesso-cor)';
-        colarArea.style.padding = '20px';
-        previewContainer.innerHTML = '';
-        btnEnviar.disabled = false;
-        btnEnviar.innerHTML = '📤 ADICIONAR À SESSÃO TEMPORÁRIA';
-    }
-
-    // ------------------------------------------------
-    // Remover imagem selecionada (volta ao estado inicial)
-    // ------------------------------------------------
-    function removerImagem() {
-        imagemColada = null;
-        imagemBase64.value = '';
-        btnEnviar.disabled = true;
-        btnEnviar.innerHTML = '📤 ADICIONAR À SESSÃO TEMPORÁRIA';
-        colarArea.style.backgroundColor = '';
-        colarArea.style.borderColor = '';
-        colarArea.style.padding = '';
-        colarArea.innerHTML = `
-            <div class="icone">📋</div>
-            <div class="texto">
-                <span class="apenas-desktop">Cole a imagem aqui (Ctrl+V)</span>
-                <span class="apenas-mobile">Toque para escolher imagem da galeria</span>
-            </div>
-            <div class="subtexto">
-                <span class="apenas-desktop">Copie a imagem de qualquer lugar e cole neste campo</span>
-                <span class="apenas-mobile">Ou use os botões abaixo para câmera / galeria</span>
-            </div>
-            <textarea id="colarInput" placeholder="Clique aqui e pressione Ctrl+V para colar a imagem..."></textarea>
-        `;
-        // Re-registrar o evento paste no novo textarea
-        registrarPaste();
-    }
-
-    // ------------------------------------------------
-    // Processar paste (Ctrl+V — desktop)
-    // ------------------------------------------------
+    // Função para processar a imagem colada
     function processarImagemColada(item) {
         if (item.type && item.type.indexOf('image') !== -1) {
             const blob = item.getAsFile();
             const reader = new FileReader();
+
             reader.onload = function(e) {
-                exibirImagemNaArea(e.target.result, (blob.size / 1024).toFixed(1));
+                imagemColada = e.target.result;
+                imagemBase64.value = e.target.result;
+
+                // Mostrar imagem DENTRO da colarArea
+                colarArea.innerHTML = `
+                    <img src="${e.target.result}" alt="Imagem colada"
+                         style="max-width:100%;max-height:320px;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,0.15);display:block;margin:0 auto;">
+                    <div style="margin-top:12px;font-size:0.9rem;color:#155724;font-weight:600;">
+                        ✅ Imagem colada (${(blob.size / 1024).toFixed(1)} KB)
+                    </div>
+                    <button type="button" onclick="removerImagem()"
+                            style="margin-top:10px;padding:6px 18px;border:2px solid var(--perigo-cor);background:white;color:var(--perigo-cor);border-radius:20px;cursor:pointer;font-weight:600;">
+                        × Remover imagem
+                    </button>
+                `;
+                colarArea.style.backgroundColor = 'var(--verde-50)';
+                colarArea.style.borderColor = 'var(--sucesso-cor)';
+                colarArea.style.padding = '20px';
+
+                // Limpar preview separado (não é mais necessário)
+                previewContainer.innerHTML = '';
+
+                // Habilitar botão
+                btnEnviar.disabled = false;
+                btnEnviar.innerHTML = '📤 ADICIONAR À SESSÃO TEMPORÁRIA';
             };
+
             reader.readAsDataURL(blob);
         }
     }
 
-    // ------------------------------------------------
-    // Processar arquivo selecionado via input[type=file]
-    // ------------------------------------------------
-    function processarArquivo(arquivo) {
-        if (!arquivo || !arquivo.type.startsWith('image/')) {
-            alert('Por favor selecione uma imagem válida.');
-            return;
-        }
-        const reader = new FileReader();
-        reader.onload = function(e) {
-            exibirImagemNaArea(e.target.result, (arquivo.size / 1024).toFixed(1));
-        };
-        reader.readAsDataURL(arquivo);
-    }
+    // Seção de colar imagem — só existe quando uma parte está selecionada
+    if (colarArea) {
 
-    // ------------------------------------------------
-    // Clique na colar-area: mobile abre galeria, desktop foca textarea
-    // ------------------------------------------------
-    function colarAreaClicada() {
-        if (imagemColada) return; // já tem imagem, não faz nada
-        const ehMobile = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-        if (ehMobile) {
-            document.getElementById('arquivoInput').click();
-        } else {
-            const input = document.getElementById('colarInput');
-            if (input) {
-                input.focus();
-                colarArea.style.backgroundColor = '#e0f0e0';
-                colarArea.style.borderColor = 'var(--cor-primaria-hover)';
-            }
-        }
-    }
-
-    // ------------------------------------------------
-    // Registrar evento paste (chamado no init e no removerImagem)
-    // ------------------------------------------------
-    function registrarPaste() {
-        if (!colarArea) return;
-        document.addEventListener('paste', function handler(e) {
-            const input = document.getElementById('colarInput');
-            if (!input) { document.removeEventListener('paste', handler); return; }
-            if (colarArea.contains(document.activeElement) || document.activeElement === input) {
+        // Evento de colar (Ctrl+V)
+        document.addEventListener('paste', function(e) {
+            if (colarArea.contains(document.activeElement) || document.activeElement === colarArea) {
                 e.preventDefault();
                 const items = (e.clipboardData || e.originalEvent.clipboardData).items;
                 for (let i = 0; i < items.length; i++) {
@@ -1710,35 +1542,29 @@ $parte_selecionada = isset($_GET['parte']) ? $_GET['parte'] : '';
                 }
             }
         });
-    }
 
-    // Seção de upload — só existe quando uma parte está selecionada
-    if (colarArea) {
-        registrarPaste();
-
-        // Event listeners para inputs de arquivo
-        const arquivoInput = document.getElementById('arquivoInput');
-        const cameraInput  = document.getElementById('cameraInput');
-        if (arquivoInput) arquivoInput.addEventListener('change', function() {
-            if (this.files[0]) processarArquivo(this.files[0]);
-            this.value = ''; // reset para permitir re-seleção do mesmo arquivo
-        });
-        if (cameraInput) cameraInput.addEventListener('change', function() {
-            if (this.files[0]) processarArquivo(this.files[0]);
-            this.value = '';
+        // Focar no textarea ao clicar na área
+        colarArea.addEventListener('click', function() {
+            const input = document.getElementById('colarInput');
+            if (input) {
+                input.focus();
+                colarArea.style.backgroundColor = '#e0f0e0';
+                colarArea.style.borderColor = 'var(--cor-primaria-hover)';
+            }
         });
 
-        // Validação antes de enviar
+        // Validação do formulário antes de enviar
         const uploadForm = document.getElementById('uploadForm');
         if (uploadForm) {
             uploadForm.addEventListener('submit', function(e) {
                 if (!imagemColada) {
                     e.preventDefault();
-                    alert('Por favor, selecione ou cole uma imagem primeiro!');
+                    alert('Por favor, cole uma imagem primeiro!');
                 }
             });
         }
-    }
+
+    } // fim do bloco colarArea
 
     // Mostrar/esconder campo "Outros" na licença (sempre presente na página)
     function toggleLicencaOutros(valor) {

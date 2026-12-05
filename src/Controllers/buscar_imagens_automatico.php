@@ -530,19 +530,6 @@ $candidatas_powo  = in_array($fonte_filtro, ['todas','powo'])          ? buscar_
 
 $todas = array_merge($candidatas_inat, $candidatas_wiki, $candidatas_gbif, $candidatas_flora, $candidatas_powo);
 
-// Filtrar URLs HTTP puras (mixed content — bloqueado em página HTTPS)
-// e normalizar thumbnail para HTTPS quando necessário
-$filtradas = [];
-foreach ($todas as $c) {
-    $url = $c['url_foto'] ?? '';
-    if (!str_starts_with($url, 'https://')) continue;
-    if (empty($c['url_thumbnail']) || !str_starts_with($c['url_thumbnail'], 'https://')) {
-        $c['url_thumbnail'] = $url;
-    }
-    $filtradas[] = $c;
-}
-$todas = $filtradas;
-
 if (empty($todas)) {
     echo json_encode([
         'sucesso'    => true,
